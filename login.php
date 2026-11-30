@@ -22,8 +22,11 @@ if (!$conn) {
 }
 
 // Checking if user exists and is active
-$sql = "SELECT * FROM registration WHERE username='$Username' AND flatno='$flatno'";
-$result = mysqli_query($conn, $sql);
+$sql = "SELECT * FROM registration WHERE username=? AND flatno=?";
+$stmt = mysqli_prepare($conn, $sql);
+mysqli_stmt_bind_param($stmt, "ss", $Username, $flatno);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 $num = mysqli_num_rows($result);
 
 if ($num == 1) {
